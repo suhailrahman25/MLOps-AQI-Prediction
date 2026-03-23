@@ -1,0 +1,53 @@
+trigger:
+  batch: true
+  branches:
+    include:
+    - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  python.version: '3.9'
+
+steps:
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '$(python.version)'
+    architecture: 'x64'
+  displayName: 'Use Python $(python.version)'
+
+- script: |
+    python -m pip install --upgrade pip
+    pip install -r requirements.txt
+  displayName: 'Install Dependencies'
+
+- script: |
+    python data/generate_data.py
+  displayName: 'Generate Synthetic Data'
+
+- script: |
+    python code/data_prep.py
+  displayName: 'Data Preparation & EDA'
+
+- script: |
+    python code/training.py
+  displayName: 'Run MLflow Experiments (12 Runs)'
+
+- task: PublishPipelineArtifact@1
+  inputs:
+    targetPath: '$(System.DefaultWorkingDirectory)/mlruns'
+    artifactName: 'mlflow_artifacts'
+  displayName: 'Publish MLflow Artifacts'
+
+- task: PublishPipelineArtifact@1
+  inputs:
+    targetPath: '$(System.DefaultWorkingDirectory)/models'
+    artifactName: 'best_model'
+  displayName: 'Publish Best Model'
+
+- task: PublishPipelineArtifact@1
+  inputs:
+    targetPath: '$(System.DefaultWorkingDirectory)/output/eda'
+    artifactName: 'eda_plots'
+  displayName: 'Publish EDA Plots'

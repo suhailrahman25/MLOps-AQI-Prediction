@@ -1,0 +1,23 @@
+artifact_path: file:C:/Users/divye/Desktop/mlops-skct-54/mlruns/1/models/m-4393e23ac6484ddebe62fd8d29ce45c6/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.7
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.5.1
+    skops_trusted_types: null
+mlflow_version: 3.10.1
+model_id: m-4393e23ac6484ddebe62fd8d29ce45c6
+model_size_bytes: 602
+model_uuid: m-4393e23ac6484ddebe62fd8d29ce45c6
+prompts: null
+run_id: 7c6a01a953504018b82e76983b02915a
+utc_time_created: '2026-03-23 08:56:02.062007'
